@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigma AI Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="hero-panel">
+        <div class="hero-badge">Speech To Speech AI</div>
+        <h1>Speak to the bot. Hear the answer back.</h1>
+        <p class="hero-copy">
+          This starter uses Hugging Face Transformer models for speech recognition,
+          response generation, and voice output so the chatbot can listen, understand,
+          answer, and speak back.
+        </p>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="card-label">Input</span>
+            <strong id="asrModelName">Loading...</strong>
+            <p>Speech-to-text transcribes your microphone audio into a user message.</p>
+          </article>
+          <article class="info-card">
+            <span class="card-label">NLP Brain</span>
+            <strong id="nlpModelName">Loading...</strong>
+            <p>BERT-like transformer understanding improves intent detection and language analysis.</p>
+          </article>
+          <article class="info-card">
+            <span class="card-label">Thinking</span>
+            <strong id="modelName">Loading...</strong>
+            <p>Generative AI creates the final response using the NLP understanding layer.</p>
+          </article>
+          <article class="info-card">
+            <span class="card-label">Voice Output</span>
+            <strong id="ttsModelName">Loading...</strong>
+            <p>Text-to-speech turns the answer into playable voice audio.</p>
+          </article>
+        </div>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Interactive Demo</p>
+            <h2>SigmaBot Console</h2>
+          </div>
+          <button class="secondary-button" id="clearChatButton" type="button">Clear Chat</button>
+        </header>
+
+        <section class="prompt-strip" aria-label="Suggested prompts">
+          <button class="prompt-chip" type="button">What is NLP in simple words?</button>
+          <button class="prompt-chip" type="button">Explain transformers in machine learning.</button>
+          <button class="prompt-chip" type="button">How can I build a customer support chatbot?</button>
+        </section>
+
+        <section class="chat-feed" id="chatFeed" aria-live="polite">
+          <article class="message assistant">
+            <div class="message-avatar">AI</div>
+            <div class="message-bubble">
+              Press the microphone button, speak your question, and I will answer in text and voice.
+            </div>
+          </article>
+        </section>
+
+        <form id="chatForm" class="chat-form">
+          <label class="sr-only" for="messageInput">Type your message</label>
+          <textarea
+            id="messageInput"
+            name="message"
+            placeholder="Type your question here..."
+            rows="3"
+            maxlength="4000"
+            required
+          ></textarea>
+
+          <div class="form-footer">
+            <p id="statusText" class="status-text">Backend status: checking...</p>
+            <div class="action-row">
+              <button class="secondary-button mic-button" id="micButton" type="button">Start Voice</button>
+              <button class="primary-button" id="sendButton" type="submit">Send Text</button>
+            </div>
+          </div>
+        </form>
+
+        <audio id="replyAudio" class="reply-audio" controls hidden></audio>
+      </main>
+    </div>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
